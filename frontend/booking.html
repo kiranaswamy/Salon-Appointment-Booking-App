@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salon Booking</title>
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+  <h1>Available Salons</h1>
+  <div id="salonCards" class="cards-container"></div>
+
+  <h2>Services</h2>
+  <div id="serviceCards" class="cards-container"></div>
+
+  <h2>Book Appointment</h2>
+  <!-- Hidden inputs to keep your CSS working -->
+  <label style="display:none;">
+    Date: <input type="date" id="date">
+  </label>
+  <label style="display:none;">
+    Time: <input type="time" id="time">
+  </label>
+
+  <!-- Slot section for selecting date+time -->
+  <div id="slotSection" class="hidden">
+    <h3>Available Slots</h3>
+    <div id="slotCards" class="cards-container"></div>
+  </div>
+
+  <button id="bookBtn">Book Appointment</button>
+
+  <h2>Bookings</h2>
+  <div id="bookingCards" class="cards-container"></div>
+
+  <script src="booking.js"></script>
+</body>
+</html>

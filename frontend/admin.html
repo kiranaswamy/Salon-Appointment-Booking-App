@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <title>All Booking</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<h2>All Bookings</h2>
+<div id="bookingList"></div>
+
+<script>
+const token = localStorage.getItem("token");
+
+fetch("http://localhost:3000/api/admin/bookings", {
+  headers: {
+    Authorization: "Bearer " + token
+  }
+})
+.then(res => res.json())
+.then(data => {
+  const div = document.getElementById("bookingList");
+  div.innerHTML = ""; // clear any previous content
+
+  if (data.length === 0) {
+    div.innerHTML = "<p>No bookings available</p>";
+    return;
+  }
+
+  data.forEach(b => {
+    div.innerHTML += `
+      <div class="booking-card">
+        <p>👤 <strong>${b.User.name}</strong> (${b.User.email})</p>
+        <p>💇 <strong>${b.Salon.name}</strong> - ${b.Service.name}</p>
+        <p>📅 ${b.date} ⏰ ${b.time}</p>
+        <p>Status: <span class="status-${b.status}">${b.status}</span></p>
+        <hr>
+      </div>
+    `;
+  });
+});
+</script>
+
+
+</body>
+
